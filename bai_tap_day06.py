@@ -13,6 +13,7 @@ books_db = [
         "pages": 200
     }
 ]
+book_id_counter = 2
 
 class BookCreate(BaseModel):
     title: str
@@ -25,7 +26,7 @@ class BookResponse(BookCreate):
 
 @app.post("/books", response_model=BookResponse)
 def create_book(book: BookCreate):
-    book_id_counter = 2
+    global book_id_counter
     new_book = {
         "id": book_id_counter,
         "title": book.title,
